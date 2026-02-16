@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SketchSphere - Where Every Line Tells a Story</title>
+
+<style>
+/* ===================== GLOBAL ===================== */
+body{
+  font-family:'Poppins', Arial, sans-serif;
+  margin:0;
+  padding:0;
+  color:#e0e0e0;
+
+  /* Background image */
+  background-image: url('JJbg.jpg');
+  background-size: cover;           /* cover the entire viewport */
+  background-position: center top;  /* vertical orientation */
+  background-repeat: no-repeat;
+  background-attachment: fixed;     /* keeps background still while scrolling */
+  position: relative;
+}
+
+/* ===================== HEADER ===================== */
+header{
+  background: transparent;          /* fully transparent so background shows */
+  color:#00f0ff;
+  padding:30px 20px;
+  text-align:center;
+}
+header h1{
+  margin:0;
+  font-size:2.5rem;
+  animation:float 2s infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+header p{
+  margin-top:10px;
+  font-size:1.2rem;
+  color:#00d0ff;
+}
+
+/* ===================== CATEGORIES ===================== */
+.category{
+  background:#001f3f;
+  color:#00f0ff;
+  padding:15px;
+  margin:10px;
+  cursor:pointer;
+  border-radius:8px;
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.category:hover { background:#003366; }
+
+.products{
+  display:none;
+  margin:0 10px 20px 10px;
+}
+
+/* ===================== PRODUCT CARD ===================== */
+.product-card{
+  background:#001a2f;
+  padding:15px;
+  margin:10px 0;
+  border-radius:10px;
+}
+.product-card h3{ margin:0; }
+.product-card p{ margin:4px 0; }
+
+.options label{
+  display:block;
+  margin:4px 0;
+  cursor:pointer;
+}
+
+.details{
+  display:none;
+  font-size:0.9rem;
+  color:#a0e0ff;
+  margin-top:6px;
+}
+
+.product-card button{
+  margin-top:8px;
+  padding:6px 10px;
+  border:none;
+  border-radius:5px;
+  background:#00f0ff;
+  color:#000;
+  cursor:pointer;
+  transition:0.2s;
+}
+.product-card button:hover{
+  background:#00c0cc;
+}
+
+/* ===================== CART ===================== */
+#cartPanel{
+  position:fixed;
+  top:0;
+  right:-350px;
+  width:300px;
+  height:100%;
+  background:#001f3f;
+  color:#e0e0e0;
+  padding:20px;
+  box-shadow:-5px 0 15px rgba(0,0,0,0.5);
+  transition:right 0.4s ease;
+  z-index:1000;
+}
+#cartPanel.open{ right:0; }
+#cartPanel h2{ margin-top:0; color:#00f0ff; }
+
+#cartPanel ul{
+  list-style:none;
+  padding:0;
+  max-height:60%;
+  overflow-y:auto;
+}
+#cartPanel li{
+  margin:6px 0;
+  border-bottom:1px solid #00c0cc;
+  padding-bottom:3px;
+}
+
+#cartOverlay{
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.5);
+  z-index:999;
+}
+
+.checkout-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  padding:12px 18px;
+  background:#00f0ff;
+  color:#000;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>SketchSphere 🎨</h1>
+  <p>Where every line tells a story</p>
+</header>
+
+<!-- ===================== BRUSHES ===================== -->
+<div class="category" onclick="toggleCategory('brushes')">Brushes <span>▼</span></div>
+<div class="products" id="brushes">
+
+  <div class="product-card">
+    <h3>Round Brush Set</h3>
+    <div class="options">
+      <label><input type="radio" name="roundBrush" value="0|150"> Size 0 – ₱150</label>
+      <label><input type="radio" name="roundBrush" value="2|200"> Size 2 – ₱200</label>
+      <label><input type="radio" name="roundBrush" value="4|250"> Size 4 – ₱250</label>
+      <label><input type="radio" name="roundBrush" value="6|300"> Size 6 – ₱300</label>
+      <label><input type="radio" name="roundBrush" value="8|380"> Size 8 – ₱380</label>
+      <label><input type="radio" name="roundBrush" value="10|450"> Size 10 – ₱450</label>
+    </div>
+    <button onclick="toggleDetails(this)">Show Details</button>
+    <div class="details">
+      Synthetic round brushes suitable for watercolor and acrylic.
+    </div>
+    <button onclick="addRadioToCart(this,'Round Brush Set')">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <h3>Flat Brush Set</h3>
+    <div class="options">
+      <label><input type="radio" name="flatBrush" value="2|200"> Size 2 – ₱200</label>
+      <label><input type="radio" name="flatBrush" value="4|260"> Size 4 – ₱260</label>
+      <label><input type="radio" name="flatBrush" value="6|320"> Size 6 – ₱320</label>
+      <label><input type="radio" name="flatBrush" value="8|400"> Size 8 – ₱400</label>
+    </div>
+    <button onclick="toggleDetails(this)">Show Details</button>
+    <div class="details">
+      Flat synthetic brushes ideal for washes and blocking colors.
+    </div>
+    <button onclick="addRadioToCart(this,'Flat Brush Set')">Add to Cart</button>
+  </div>
+
+</div>
+
+<!-- ===================== PAPER ===================== -->
+<div class="category" onclick="toggleCategory('paper')">Paper <span>▼</span></div>
+<div class="products" id="paper">
+
+  <div class="product-card">
+    <h3>Sketch Paper Pad</h3>
+    <div class="options">
+      <label><input type="radio" name="sketchPad" value="A4|150"> A4 – ₱150</label>
+      <label><input type="radio" name="sketchPad" value="A3|260"> A3 – ₱260</label>
+      <label><input type="radio" name="sketchPad" value="A2|400"> A2 – ₱400</label>
+    </div>
+    <button onclick="toggleDetails(this)">Show Details</button>
+    <div class="details">
+      Acid-free sketch paper, 50 sheets per pad.
+    </div>
+    <button onclick="addRadioToCart(this,'Sketch Paper Pad')">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <h3>Watercolor Paper</h3>
+    <div class="options">
+      <label><input type="radio" name="wcPaper" value="A4|250"> A4 – ₱250</label>
+      <label><input type="radio" name="wcPaper" value="A3|420"> A3 – ₱420</label>
+      <label><input type="radio" name="wcPaper" value="A2|600"> A2 – ₱600</label>
+    </div>
+    <button onclick="toggleDetails(this)">Show Details</button>
+    <div class="details">
+      300gsm cold press watercolor paper.
+    </div>
+    <button onclick="addRadioToCart(this,'Watercolor Paper')">Add to Cart</button>
+  </div>
+
+</div>
+
+<!-- ===================== MARKERS ===================== -->
+<div class="category" onclick="toggleCategory('markers')">Markers & Pens <span>▼</span></div>
+<div class="products" id="markers">
+
+  <div class="product-card">
+    <h3>Fineliner Pen Set</h3>
+    <div class="options">
+      <label><input type="radio" name="fineliner" value="0.1|200"> 0.1mm – ₱200</label>
+      <label><input type="radio" name="fineliner" value="0.3|250"> 0.3mm – ₱250</label>
+      <label><input type="radio" name="fineliner" value="0.5|300"> 0.5mm – ₱300</label>
+      <label><input type="radio" name="fineliner" value="0.8|350"> 0.8mm – ₱350</label>
+    </div>
+    <button onclick="toggleDetails(this)">Show Details</button>
+    <div class="details">
+      Waterproof archival ink, fade resistant.
+    </div>
+    <button onclick="addRadioToCart(this,'Fineliner Pen Set')">Add to Cart</button>
+  </div>
+
+</div>
+
+<!-- ===================== ACCESSORIES ===================== -->
+<div class="category" onclick="toggleCategory('accessories')">Accessories <span>▼</span></div>
+<div class="products" id="accessories">
+
+  <div class="product-card">
+    <h3>Easel Stand</h3>
+    <div class="options">
+      <label><input type="radio" name="easel" value="Tabletop|450"> Tabletop – ₱450</label>
+      <label><input type="radio" name="easel" value="Full-size|1500"> Full-size – ₱1500</label>
+    </div>
+    <button onclick="toggleDetails(this)">Show Details</button>
+    <div class="details">
+      Foldable adjustable easel stand for all canvas sizes.
+    </div>
+    <button onclick="addRadioToCart(this,'Easel Stand')">Add to Cart</button>
+  </div>
+
+</div>
+
+<!-- ===================== CART UI ===================== -->
+<button class="checkout-btn" onclick="openCart()">Cart 🛒</button>
+<div id="cartOverlay" onclick="closeCart()"></div>
+
+<div id="cartPanel">
+  <h2>Your Cart</h2>
+  <ul id="cartItems"></ul>
+  <button onclick="checkout()">Checkout</button>
+  <button onclick="closeCart()" style="background:#555; margin-top:5px;">Close</button>
+</div>
+
+<!-- ===================== SCRIPT ===================== -->
+<script>
+let cart = [];
+
+function toggleCategory(id){
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function toggleDetails(btn){
+  const details = btn.nextElementSibling;
+  details.style.display = details.style.display === "block" ? "none" : "block";
+}
+
+function addRadioToCart(btn, product){
+  const radios = btn.parentElement.querySelectorAll("input[type='radio']");
+  let selected = null;
+
+  radios.forEach(r => { if(r.checked) selected = r; });
+
+  if(!selected){
+    alert("Please select one option");
+    return;
+  }
+
+  const [variant, price] = selected.value.split("|");
+  cart.push({ name:product, variant, price:parseInt(price) });
+  selected.checked = false;
+  updateCartUI();
+}
+
+function updateCartUI(){
+  const ul = document.getElementById("cartItems");
+  ul.innerHTML = "";
+  let total = 0;
+
+  cart.forEach(item=>{
+    total += item.price;
+    const li = document.createElement("li");
+    li.textContent = `${item.name} (${item.variant}) - ₱${item.price}`;
+    ul.appendChild(li);
+  });
+
+  const totalLi = document.createElement("li");
+  totalLi.style.fontWeight = "bold";
+  totalLi.textContent = `Total: ₱${total}`;
+  ul.appendChild(totalLi);
+}
+
+function openCart(){
+  document.getElementById("cartPanel").classList.add("open");
+  document.getElementById("cartOverlay").style.display="block";
+}
+function closeCart(){
+  document.getElementById("cartPanel").classList.remove("open");
+  document.getElementById("cartOverlay").style.display="none";
+}
+function checkout(){
+  if(cart.length===0){ alert("Cart is empty!"); return; }
+  alert("Order submitted!");
+  cart=[];
+  updateCartUI();
+  closeCart();
+}
+</script>
+
+</body>
+</html>
